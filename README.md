@@ -171,22 +171,29 @@ after edge detection:
 ## RESULT:
 Thus the program has been executed by using CUDA to 0.111744 milliseconds.
 
+
 Questions:
 
-What challenges did you face while implementing the Sobel filter for color images?
+1. What challenges did you face while implementing the Sobel filter for color images?**
 
-ANSWER:
-Handling 3 channels (RGB/BGR) increases memory usage and indexing complexity.
+The main challenges were converting color images into grayscale, managing GPU memory and handling boundary pixels to avoid out-of-bounds memory access.
 
-Converting to grayscale first (or processing each channel separately) is needed to avoid color bleeding and get clean edges.
+2. How did changing the block size influence the performance of your CUDA implementation?**
 
-How did changing the block size influence the performance of your CUDA implementation?
+Block size affects GPU thread utilization and execution time. An appropriate block size, such as 16×16, can provide efficient parallel processing. However, the optimal block size depends on the GPU and image dimensions.
 
-ANSWER:
-Small ($8 \times 8$): Underutilizes GPU cores due to low occupancy.Optimal ($16 \times 16$): Best speed; matches 32-thread warp alignment and maximizes memory coalescing.Large ($32 \times 32$): Slightly slower due to higher register pressure per block.
+3. What were the differences in output between the CUDA and CPU implementations? Discuss any discrepancies.**
 
-What were the differences in output between the CUDA and CPU implementations? Discuss any discrepancies.
-Suggest potential optimizations for improving the performance of the Sobel filter.
+Both implementations are expected to produce similar edge-detected images. Minor differences may occur due to rounding, gradient calculations and boundary handling. GPU processing can be faster for larger images.
+
+4. Suggest potential optimizations for improving the performance of the Sobel filter.**
+
+- Use shared memory to reduce global memory access.
+- Optimize thread block and grid sizes.
+- Use constant memory for Sobel kernels.
+- Minimize CPU-to-GPU data transfers.
+- Ensure efficient memory access patterns.
+
 
 Deliverables:
 
